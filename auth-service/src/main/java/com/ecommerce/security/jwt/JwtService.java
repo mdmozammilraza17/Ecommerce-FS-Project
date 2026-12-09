@@ -3,26 +3,25 @@ package com.ecommerce.security.jwt;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-
-import java.security.Key;
+import java.security.interfaces.RSAPrivateKey;
+import java.security.interfaces.RSAPublicKey;
 import java.util.Date;
 
 @Service
 public class JwtService {
 
-    @Value("${jwt.secret}")
-    private String secret;
+    private final RSAPrivateKey privateKey;
+    private final RSAPublicKey publicKey;
 
     @Value("${jwt.expiration}")
     private long jwtExpiration;
 
-    private Key getSignInKey ()
-    {
-        return Keys.hmacShaKeyFor(secret.getBytes());
+    public JwtService(RSAPrivateKey privateKey, RSAPublicKey publicKey) {
+        this.privateKey = privateKey;
+        this.publicKey = publicKey;
     }
 
     public String generateToken (UserDetails userDetails)
@@ -42,15 +41,16 @@ public class JwtService {
                 .setSubject(userDetails.getUsername())
                 .claim("role", role)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis()+jwtExpiration))
-                .signWith(getSignInKey(), SignatureAlgorithm.HS256)
+                .setExpiration(
+                        new Date(System.currentTimeMillis() + jwtExpiration))
+                .signWith(privateKey, SignatureAlgorithm.RS256)
                 .compact();
     }
 
     private Claims extractAllClaims(String token)
     {
         return Jwts.parserBuilder()
-                .setSigningKey(getSignInKey())
+                .setSigningKey(publicKey)
                 .build()
                 .parseClaimsJws(token)
                 .getBody();

@@ -76,3 +76,6 @@ management:
   tracing:
     sampling:
       probability: 1.0
+
+jwt:
+  public-key-path: product-service/src/main/resources/keys/public_key.pem

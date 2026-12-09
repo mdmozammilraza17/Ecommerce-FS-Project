@@ -112,7 +112,8 @@ public class ProductServiceImpl implements ProductService {
         ProductResponseDTO dto = productMapper.toDTO(product);
 
         // Call category
-        CategoryResponseDTO category = categoryClient.getCategoryById(product.getCategoryId());
+        CategoryResponseDTO category = categoryClient
+                .getCategoryById(product.getCategoryId());
 
         dto.setCategoryResponseDTO(category);
 
