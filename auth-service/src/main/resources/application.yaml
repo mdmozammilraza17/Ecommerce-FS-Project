@@ -43,5 +43,6 @@ management:
       probability: 1.0
 
 jwt:
-  secret: ${JWT_SECRET}
+  private-key-path: private_key.pem
+  public-key-path: public_key.pem
   expiration: ${JWT_EXPIRATION}
