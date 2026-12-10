@@ -56,6 +56,17 @@ public class ProductController {
         return ResponseEntity.ok(productService.getAllProducts(page, size, sortBy, sortDir));
     }
 
+    // Update Products by ID
+    @PutMapping ("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ProductResponseDTO> updateProductById (
+            @PathVariable Long id,
+            @RequestBody ProductRequestDTO productRequestDTO) {
+        ProductResponseDTO productResponseDTO = productService
+                .updateProductById(id, productRequestDTO);
+        return ResponseEntity.ok(productResponseDTO);
+    }
+
     @GetMapping ("/public/about")
     public String getAbout ()
     {

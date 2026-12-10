@@ -20,4 +20,7 @@ public interface ProductService {
 
     // Get all products
     PageResponseDTO<ProductResponseDTO> getAllProducts(int page, int size, String sortBy, String sortDir);
+
+    // Update Product by ID
+    public ProductResponseDTO updateProductById (Long id, ProductRequestDTO productRequestDTO);
 }
