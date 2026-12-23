@@ -3,7 +3,6 @@ import { SlArrowRight } from "react-icons/sl";
 import { FaRegUser } from "react-icons/fa";
 import { RiShoppingBasketLine } from "react-icons/ri";
 import { CiLocationOn } from "react-icons/ci";
-import { PiWallet } from "react-icons/pi";
 import { CiViewList } from "react-icons/ci";
 import { VscReferences } from "react-icons/vsc";
 import { CiBellOn } from "react-icons/ci";
@@ -12,14 +11,16 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { TfiHelpAlt } from "react-icons/tfi";
 import { IoWalletSharp } from "react-icons/io5";
-
+import { MdOutlineDashboard } from "react-icons/md";
 
 import "./ProfileDropdown.css";
 export default function ProfileDropdown() {
 
     const {
-        isAuthenticated
+        isAuthenticated, user
     } = useSelector((state) => state.auth);
+
+    const role = user?.role;
 
     return (
         <>
@@ -39,6 +40,19 @@ export default function ProfileDropdown() {
                                 </div>
                             </li>
 
+                        </>
+                    )}
+
+                    {role === "ADMIN" && (
+                        <>
+                        <li>
+                            <div className="admin-dashboard">
+                                <MdOutlineDashboard className="admin-icon"/>
+                                <Link to="/admin/dashboard" className="admin-link">
+                                <h5>Admin Dashboard</h5>
+                                </Link>
+                            </div>
+                        </li>
                         </>
                     )}
 

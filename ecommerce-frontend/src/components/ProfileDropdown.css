@@ -60,7 +60,7 @@
     display: block;
 }
 
-.login, .profile, .orders, .addresses, .wallets, .list,
+.admin-dashboard, .login, .profile, .orders, .addresses, .wallets, .list,
 .refer-earn, .notifications, .help-support, .logout-div, .register
 {
     display: flex;
@@ -81,7 +81,7 @@
     flex: 1;
 }
 
-.login-link h5, .profile h5, .orders h5, .addresses h5, .wallets h5, .list h5,
+.admin-dashboard h5, .login-link h5, .profile h5, .orders h5, .addresses h5, .wallets h5, .list h5,
 .refer-earn h5, .notifications h5, .help-support h5, .logout-div h5, .register h5
 {
     margin: 0;
@@ -96,13 +96,18 @@
     color: #6b7280;
 }
 
+.admin-link {
+    text-decoration: none;
+    color: inherit;
+}
+
 .login-arrow
 {
     font-size: 10px;
     flex-shrink: 0;
 }
 
-.profile-icon, .orders-icon, .location-icon, .wallet-icon, .list-icon,
+.admin-icon, .profile-icon, .orders-icon, .location-icon, .wallet-icon, .list-icon,
 .refer-icon, .bell-icon, .help-icon, .logout-icon
 {
     font-size: 14px;
